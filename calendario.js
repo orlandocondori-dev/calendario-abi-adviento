@@ -176,3 +176,17 @@ function abrirSobre(sobre, sorpresa) {
 function cerrarVentana() {
   ventanaSorpresa.hidden = true;
 }
+
+// descargar dibujamos la iagen en un lienzo
+function cargarImagen(ruta) {
+  return new Promise(function (resolver) {
+    const imagen = new Image();
+    imagen.onload = function () { resolver(imagen);
+
+    };
+    imagen.onerror = function () { resolver(null);
+
+    }; // si no exitse usamos el emoji
+    imagen.src = ruta;
+  });
+}
