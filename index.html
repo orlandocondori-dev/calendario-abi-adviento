@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para la mejor mamá del mundo</title>
+
+  <!-- Tipografías de Google: una cursiva para los títulos y una clásica para los textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- Música de fondo: guarda tu canción en esta carpeta con el nombre musica.mp3 -->
+  <audio id="musica-fondo" src="ROSÉ _ Bruno Mars - APT. (Official Music Video)(MP3_160K).mp3" loop></audio>
+  <button id="boton-musica" class="boton-musica" aria-label="Activar o pausar la música" hidden>🎵</button>
+
+  <!-- Aquí el JS dibujará los copos de nieve -->
+  <div id="nieve" aria-hidden="true"></div>
+
+  <!-- PANTALLA 1: mensaje de bienvenida -->
+  <main id="pantalla-bienvenida" class="pantalla activa">
+    <div class="tarjeta-bienvenida">
+      <p class="adorno">❄</p>
+      <h1 class="titulo-bienvenida">Para la mejor mamá del mundo</h1>
+      <p class="texto-bienvenida">
+        Este año diste todo por tu hija. Ahora es tu turno de recibir.
+        Tengo un regalo para ti.
+      </p>
+      <button id="boton-abrir" class="boton">Abrir mi regalo</button>
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: el calendario -->
+  <main id="pantalla-calendario" class="pantalla">
+    <header class="encabezado-calendario">
+      <h2 class="titulo-calendario">Tus 12 días de Navidad</h2>
+      <p class="subtitulo-calendario">Del 14 al 25 de diciembre, una sorpresa cada día.</p>
+    </header>
+
+    <!-- El JS crea aquí los 12 sobres -->
+    <section id="cuadricula-dias" class="cuadricula-dias"></section>
+
+    <!-- PANEL DE PRUEBAS: borra todo este bloque cuando se lo entregues -->
+    <div id="panel-pruebas" class="panel-pruebas">
+      <button id="boton-abrir-todos" class="boton-pequeno">Abrir todos</button>
+      <button id="boton-reiniciar" class="boton-pequeno">Reiniciar</button>
+    </div>
+  </main>
+
+  <!-- VENTANA con la sorpresa de cada día (el JS rellena el contenido) -->
+  <div id="ventana-sorpresa" class="ventana" hidden>
+    <article id="tarjeta-sorpresa" class="tarjeta-sorpresa" role="dialog" aria-modal="true">
+      <div id="contenido-sorpresa"></div>
+      <div class="acciones">
+        <button id="boton-descargar" class="boton" hidden>Descargar</button>
+        <button id="boton-cerrar" class="boton boton-claro">Cerrar</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="datos.js"></script>
+  <script src="calendario.js"></script>
+</body>
+</html>
